@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'fr' },
       title: 'Kartel',
       meta: [
-        { name: 'description', content: 'collectif informel · informelles Kollektiv' },
+        { name: 'description', content: 'collectif culturel · Kulturkollektiv' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/icon.png' },
