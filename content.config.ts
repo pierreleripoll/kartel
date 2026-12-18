@@ -1,5 +1,5 @@
 import { defineCollection, defineContentConfig } from '@nuxt/content'
-import { newsSchema, pageSchema } from './content.schemas'
+import { faitieresSchema, newsSchema, pageSchema } from './content.schemas'
 
 // One folder per language, with the same file names in the two: the CMS shows
 // the French file and the German file of a page side by side.
@@ -20,6 +20,12 @@ export default defineContentConfig({
       type: 'page',
       source: [{ include: 'fr/actualites/*.md' }, { include: 'de/actualites/*.md' }],
       schema: newsSchema,
+    }),
+    // content/faitieres.yml: the links at the bottom of each page.
+    faitieres: defineCollection({
+      type: 'data',
+      source: 'faitieres.yml',
+      schema: faitieresSchema,
     }),
   },
 })

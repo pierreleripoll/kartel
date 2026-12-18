@@ -78,9 +78,11 @@ the two files, the CMS copies them.
 
 ### CMS
 
-`public/admin/config.yml` has 2 collections: the news and the pages. They use
-the i18n of Sveltia: one entry shows the French text and the German text side
-by side, and saves one file per language (`content/{{locale}}/...`).
+`public/admin/config.yml` has 3 collections: the news, the pages and the
+faîtières. The news and the pages use the i18n of Sveltia: one entry shows the
+French text and the German text side by side, and saves one file per language
+(`content/{{locale}}/...`). The faîtières are one list for the two languages,
+in `content/faitieres.yml`.
 `public/admin/site.js` adds the "Vidéo YouTube" button of the
 text editor. `public/admin/aide.html` is the help page for Benjamin, in French.
 Update it when the CMS changes.
@@ -90,7 +92,8 @@ Update it when the CMS changes.
 Dark theme, VioletSans font. The colors and the sizes are in
 `app/assets/css/tokens.css`, the global rules in `app/assets/css/main.css`.
 `app/layouts/default.vue` has the header (logo, language switch, menu) and the
-`ListMarquee` footer.
+`ListMarquee` footer. The footer shows the links of `content/faitieres.yml`
+(the sites of the faîtières).
 
 ## Rules
 

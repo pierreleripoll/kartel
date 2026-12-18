@@ -7,79 +7,31 @@
     @mousedown="startDrag"
   >
     <div ref="marqueeContent" class="marquee-content">
-      <!-- First set of links -->
-      <div class="marquee-item-group">
-        <a href="https://www.visarte-valais.ch/" target="_blank"
-          >Visarte Valais</a
-        >
-        <a href="https://www.musees-vs.ch/" target="_blank"
-          >Association Valaisanne des Musées (AVM)</a
-        >
-        <a href="https://theatres-vs.ch/" target="_blank"
-          >Les Théâtres de création valaisans</a
-        >
-        <a href="https://www.avpsh.ch/" target="_blank"
-          >Association valaisanne des professionnels des sciences humaines
-          (AVPSH)</a
-        >
-        <a href="https://facebook.com/tanznetzwerk.vs" target="_blank"
-          >Tanznetzwerk VS</a
-        >
-        <a href="http://www.valaisfilms.ch" target="_blank">Valais Film</a>
-        <a href="https://musikvalais.ch" target="_blank">MusikValais</a>
-        <a href="https://www.bibliovalais.ch" target="_blank"
-          >BiblioValais Wallis</a
-        >
-        <a href="https://lasev.ch" target="_blank"
-          >Société des Ecrivain.e.s Valaisan.ne.s</a
-        >
-        <a href="https://www.forcesvives-vs.ch/" target="_blank"
-          >FORCES VIVES, Faîtière des arts vivants Valais</a
-        >
-        <a href="https://www.visarte-wallis.ch" target="_blank"
-          >Visarte Wallis</a
-        >
-      </div>
-
-      <!-- Duplicate set for seamless loop -->
-      <div class="marquee-item-group">
-        <a href="https://www.visarte-valais.ch/" target="_blank"
-          >Visarte Valais</a
-        >
-        <a href="https://www.musees-vs.ch/" target="_blank"
-          >Association Valaisanne des Musées (AVM)</a
-        >
-        <a href="https://theatres-vs.ch/" target="_blank"
-          >Les Théâtres de création valaisans</a
-        >
-        <a href="https://www.avpsh.ch/" target="_blank"
-          >Association valaisanne des professionnels des sciences humaines
-          (AVPSH)</a
-        >
-        <a href="https://facebook.com/tanznetzwerk.vs" target="_blank"
-          >Tanznetzwerk VS</a
-        >
-        <a href="http://www.valaisfilms.ch" target="_blank">Valais Film</a>
-        <a href="https://musikvalais.ch" target="_blank">MusikValais</a>
-        <a href="https://www.bibliovalais.ch" target="_blank"
-          >BiblioValais Wallis</a
-        >
-        <a href="https://lasev.ch" target="_blank"
-          >Société des Ecrivain.e.s Valaisan.ne.s</a
-        >
-        <a href="https://www.forcesvives-vs.ch/" target="_blank"
-          >FORCES VIVES, Faîtière des arts vivants Valais</a
-        >
-        <a href="https://www.visarte-wallis.ch" target="_blank"
-          >Visarte Wallis</a
-        >
+      <!-- The list two times, for a loop with no gap. -->
+      <div
+        v-for="copy in 2"
+        :key="copy"
+        class="marquee-item-group"
+      >
+        <a
+          v-for="(link, index) in links"
+          :key="index"
+          :href="link.url"
+          target="_blank"
+        >{{ link.name }}</a>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
+
+// The links are in content/faitieres.yml, edited in the CMS.
+const { data: faitieres } = await useAsyncData("faitieres", () =>
+  queryCollection("faitieres").first(),
+);
+const links = computed(() => faitieres.value?.links ?? []);
 
 const marqueeContent = ref(null);
 const scrollContainer = ref(null);

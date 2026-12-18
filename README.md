@@ -91,9 +91,10 @@ Benjamin logs in at `/admin` with his GitHub account. He needs the Write role
 on this repo. Each save is a commit on `main`, and the site is online 2 to 3
 minutes later.
 
-- `public/admin/config.yml`: the collections and the fields (news and pages).
-  One entry has the French text and the German text side by side. Keep the
-  fields the same as `content.schemas.ts`.
+- `public/admin/config.yml`: the collections and the fields (news, pages, and
+  the links of the faîtières at the bottom of each page). One news item or
+  page has the French text and the German text side by side. Keep the fields
+  the same as `content.schemas.ts`.
 - `public/admin/site.js`: the "Vidéo YouTube" button of the text editor.
 - `public/admin/aide.html`: the help page of the CMS, in French.
 
