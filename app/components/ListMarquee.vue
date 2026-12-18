@@ -18,6 +18,7 @@
           :key="index"
           :href="link.url"
           target="_blank"
+          rel="noopener"
         >{{ link.name }}</a>
       </div>
     </div>

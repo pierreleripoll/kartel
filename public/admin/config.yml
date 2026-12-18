@@ -114,4 +114,11 @@ collections:
             hint: "Les liens en bas de chaque page, dans le même ordre. Glissez une faîtière pour changer l'ordre."
             fields:
               - { name: name, label: Nom, widget: string }
-              - { name: url, label: Adresse du site, widget: string, type: url, hint: 'Avec https:// au début. Par exemple : https://www.tanznetzwerk-vs.ch' }
+              # Only http(s) links: no javascript: or data: link. The build checks
+              # it too (faitieresSchema), this only shows the error before saving.
+              - name: url
+                label: Adresse du site
+                widget: string
+                type: url
+                pattern: ['^https?://[^\s"<>]+$', "L'adresse doit commencer par https:// (ou http://), sans espace."]
+                hint: 'Avec https:// au début. Par exemple : https://www.tanznetzwerk-vs.ch'
