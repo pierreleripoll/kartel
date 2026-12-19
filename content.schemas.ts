@@ -22,7 +22,20 @@ export const newsSchema = z.object({
   image: imageSchema.optional(),
 })
 
+/**
+ * content/faitieres.yml: the links to the sites of the faîtières, at the
+ * bottom of each page (ListMarquee), in this order. One list for the two
+ * languages: the names are not translated.
+ */
+export const faitieresSchema = z.object({
+  links: z.array(z.object({
+    name: z.string().min(1),
+    url: z.url({ protocol: /^https?$/ }),
+  })).min(1),
+})
+
 export const schemas = {
   pages: pageSchema,
   news: newsSchema,
+  faitieres: faitieresSchema,
 }

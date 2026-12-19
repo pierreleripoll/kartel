@@ -94,3 +94,31 @@ collections:
           - { name: body, label: Texte, widget: markdown, i18n: true, hint: 'Une vidéo YouTube dans le texte commence un bloc en deux colonnes : la vidéo à gauche, le texte qui suit à droite. Voir « Aide ».' }
       - { name: tandem, label: Tandem, file: 'content/{{locale}}/tandem.md', i18n: true, fields: *page_fields }
       - { name: durabilite, label: Durabilité, file: 'content/{{locale}}/durabilite.md', i18n: true, fields: *page_fields }
+
+  # The same as faitieresSchema in content.schemas.ts. One list for the two
+  # languages: the names are not translated.
+  - name: faitieres
+    label: Faîtières
+    files:
+      - name: faitieres
+        label: Liens des faîtières
+        file: content/faitieres.yml
+        fields:
+          - name: links
+            label: Faîtières
+            label_singular: Faîtière
+            widget: list
+            collapsed: true
+            summary: '{{name}}'
+            min: 1
+            hint: "Les liens en bas de chaque page, dans le même ordre. Glissez une faîtière pour changer l'ordre."
+            fields:
+              - { name: name, label: Nom, widget: string }
+              # Only http(s) links: no javascript: or data: link. The build checks
+              # it too (faitieresSchema), this only shows the error before saving.
+              - name: url
+                label: Adresse du site
+                widget: string
+                type: url
+                pattern: ['^https?://[^\s"<>]+$', "L'adresse doit commencer par https:// (ou http://), sans espace."]
+                hint: 'Avec https:// au début. Par exemple : https://www.tanznetzwerk-vs.ch'
