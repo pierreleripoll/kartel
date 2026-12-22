@@ -10,4 +10,6 @@ image:
 
 Im Vorfeld der 2. Lesung der Revision des Kulturgesetzes setzte Kartel die Tandems ein, um «Kunst am Bau» zu erhalten und das Prinzip der sozialen, wirtschaftlichen und ökologischen Nachhaltigkeit wieder zu integrieren.
 
-Diese beiden Elemente wurden vom Parlament berücksichtigt und bieten dem Wallis ein neues, modernes Gesetz.
+Das Prinzip der sozialen, wirtschaftlichen und ökologischen Nachhaltigkeit wurde in der zweiten Lesung im revidierten Kulturfördergesetz wieder eingefügt.
+
+Artikel 15 Kunst am Bau wurde hingegen nicht beibehalten.

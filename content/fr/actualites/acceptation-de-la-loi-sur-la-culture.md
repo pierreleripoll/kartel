@@ -11,4 +11,6 @@ image:
 
 En amont de la 2e lecture de la révision sur la loi de la culture, Kartel a mis en route les Tandem pour préserver "Kunst am Bau" et réintégrer le principe de la durabilité sociale, économique et environnementale. 
 
-Ces deux éléments ont été pris en compte par le parlement et offre une nouvelle loi moderne au Valais.
+Le principe de la durabilité sociale, économique et environnementale a été réintroduit en seconde lecture dans la loi révisée sur la promotion de la culture
+
+L’article 15 Kunst am Bau n’a quant à lui pas été maintenu.
