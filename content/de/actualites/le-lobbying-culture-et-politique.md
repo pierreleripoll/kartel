@@ -1,6 +1,6 @@
 ---
 title: Kultur- und Politik-Lobbying
-date: 2026-10-29
+date: 2026-09-29
 description: Am 29. September 2026 organisierte Kartel einen Austauschabend zwischen Kulturschaffenden und Politiker:innen.
 image:
   src: /uploads/26_10_tableronde_fcct_01.webp

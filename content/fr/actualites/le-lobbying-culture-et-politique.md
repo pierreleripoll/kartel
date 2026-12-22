@@ -1,6 +1,6 @@
 ---
 title: Le lobbying culture et politique
-date: 2026-10-29
+date: 2026-09-29
 description: Le 29 septembre 2026, Kartel a organisé une soirée d’échange entre acteurices culturelles et politicien.nes.
 image:
   src: /uploads/26_10_tableronde_fcct_01.webp
