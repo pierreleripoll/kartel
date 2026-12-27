@@ -1,0 +1,8 @@
+# Cloudflare static assets. The files of /_nuxt have a hash in their name, so
+# they never change: the browser can keep them one year.
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The workers.dev address is only for tests: search engines must not index it.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

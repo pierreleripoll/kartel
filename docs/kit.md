@@ -25,6 +25,7 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `scripts/check-build.mjs` | Checks the pages after the build. |
 | `scripts/resize-images.mjs` | Makes big images smaller. |
 | `public/admin/index.html`, `aide.html`, `site.js` | The admin page. |
+| `public/_headers` | HTTP headers of Cloudflare: cache, no index on `workers.dev`. |
 | `.github/workflows/deploy.yml` | Build and deploy. |
 
 The other files are the site: `app/app.vue`, `app/pages/`, `app/assets/css/`,
@@ -207,6 +208,13 @@ the link editor of the text proposes the pages of the site.
 In `nuxt.config.ts`: prerender with `crawlLinks` and `failOnError: true`, no
 sourcemaps, strict TypeScript, WebP at quality 80, `robots.txt` without
 `/admin`, a sitemap, `node:sqlite` for Nuxt Content.
+
+In `public/_headers` (read by Cloudflare, not by Nuxt):
+
+- The files of `/_nuxt/` have a hash in their name: the browser keeps them one
+  year. Add the same rule for other files that never change (fonts).
+- The `workers.dev` address sends `X-Robots-Tag: noindex`, so search engines
+  only show the real domain.
 
 Do not set `image.densities` in the config: Nuxt adds the array to the default
 one, it does not replace it. Use the `densities` prop.
