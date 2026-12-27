@@ -198,6 +198,10 @@ empty, and have a given text. The pages are in the `generate` script of
 
 To change the Sveltia version: `public/admin/index.html`, one line.
 
+Each collection and each file of `config.yml` has a `preview_path`: the
+address of its page on the site. The CMS then shows a link to the page, and
+the link editor of the text proposes the pages of the site.
+
 ## Config defaults
 
 In `nuxt.config.ts`: prerender with `crawlLinks` and `failOnError: true`, no
