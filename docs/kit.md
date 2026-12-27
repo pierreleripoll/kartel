@@ -71,6 +71,7 @@ time and writes a manifest:
 | `densities` | `x1 x2` by default. `x1` halves the build work. |
 | `priority` | For the first image of the page: loaded at once. The others are lazy. |
 | `aspectRatio` | Forces the ratio of the box. |
+| `placeholder` | `false` for a logo or a picture with a transparent background: the blurred placeholder would show around it. |
 
 Rules:
 
