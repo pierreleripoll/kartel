@@ -37,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   lang: Lang
 }>()
 
@@ -50,12 +50,28 @@ const { data: article } = await useAsyncData(`news-${path}`, async () =>
 )
 if (!article.value) throw createError({ statusCode: 404, message: 'Page not found', fatal: true })
 
-usePageSeo({
+const seo = usePageSeo({
   title: `${article.value.title} · Kartel`,
   description: article.value.description,
   image: article.value.image,
 })
 useSeoMeta({ ogType: 'article' })
+
+// For Google: the news item.
+const site = useSiteConfig()
+useJsonLd(() => article.value
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      'headline': article.value.title,
+      'description': article.value.description,
+      'datePublished': article.value.date,
+      'inLanguage': props.lang,
+      'url': seo.url,
+      'image': seo.image,
+      'publisher': { '@type': 'Organization', 'name': site.name, 'url': site.url },
+    }]
+  : [])
 </script>
 
 <style scoped>
