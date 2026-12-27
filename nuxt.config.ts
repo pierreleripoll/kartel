@@ -29,6 +29,9 @@ export default defineNuxtConfig({
   site: {
     url: 'https://kartel.ch',
     name: 'Kartel',
+    // The share picture of a page with no photo (usePageSeo). It is not in
+    // uploads/, so nobody can delete it in the CMS.
+    shareImage: { src: '/share.png', alt: 'Kartel' },
   },
 
   content: {

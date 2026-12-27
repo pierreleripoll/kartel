@@ -50,14 +50,12 @@ const { data: article } = await useAsyncData(`news-${path}`, async () =>
 )
 if (!article.value) throw createError({ statusCode: 404, message: 'Page not found', fatal: true })
 
-const siteUrl = useSiteConfig().url
-
-useSeoMeta({
+usePageSeo({
   title: `${article.value.title} · Kartel`,
   description: article.value.description,
-  ogType: 'article',
-  ogImage: article.value.image ? siteUrl + article.value.image.src : undefined,
+  image: article.value.image,
 })
+useSeoMeta({ ogType: 'article' })
 </script>
 
 <style scoped>

@@ -28,6 +28,8 @@ export const labels = {
     tandem: 'Tandem',
     durabilite: 'Durabilité',
     news: 'Actualités',
+    // For Google and the social networks.
+    newsDescription: 'Les actualités de Kartel, le collectif des associations professionnelles de la culture en Valais.',
     newsEmpty: 'Pas encore d’actualité.',
     back: 'Toutes les actualités',
     notFound: 'Page introuvable',
@@ -42,6 +44,7 @@ export const labels = {
     tandem: 'Tandem',
     durabilite: 'Nachhaltigkeit',
     news: 'Aktuelles',
+    newsDescription: 'Aktuelles von Kartel, dem Zusammenschluss der Berufsverbände der Kultur im Kanton Wallis.',
     newsEmpty: 'Noch keine Beiträge.',
     back: 'Alle Beiträge',
     notFound: 'Seite nicht gefunden',

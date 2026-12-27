@@ -1,8 +1,11 @@
 <template>
-  <PageBody
-    v-if="page"
-    :body="page.body"
-  />
+  <div v-if="page">
+    <!-- The design shows no title. It is for a screen reader and for Google. -->
+    <h1 class="visually-hidden">
+      {{ page.title }}
+    </h1>
+    <PageBody :body="page.body" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -16,7 +19,7 @@ const { data: page } = await useAsyncData(`page-${path}`, async () =>
 )
 if (!page.value) throw createError({ statusCode: 404, message: 'Page not found', fatal: true })
 
-useSeoMeta({
+usePageSeo({
   title: page.value.title,
   description: page.value.description,
 })

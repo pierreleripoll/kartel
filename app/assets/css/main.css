@@ -54,6 +54,18 @@ img {
   height: auto;
 }
 
+/* Only for a screen reader and for Google. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .divider {
   border: none;
   border-top: 1px solid var(--color-text);
