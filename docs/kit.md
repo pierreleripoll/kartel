@@ -28,7 +28,7 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `public/_headers` | HTTP headers of Cloudflare: cache, no index on `workers.dev`. |
 | `.github/workflows/deploy.yml` | Build and deploy. |
 
-The other files are the site: `app/app.vue`, `app/pages/`, `app/assets/css/`,
+The other files are the site: `app/app.vue`, `app/app.config.ts`, `app/pages/`, `app/assets/css/`,
 `content/`, `content.config.ts`, `content.schemas.ts`,
 `modules/validate-content.ts`, `public/admin/config.yml`, `public/uploads/`,
 `wrangler.jsonc`.
@@ -111,6 +111,9 @@ the zoom and the swipe on a phone.
 - `LightboxGallery` takes an `options` prop for the options of PhotoSwipe.
   The layout of the gallery is the job of the site (`class` on the gallery).
 - An image with no known size (SVG, external URL) is shown with no link.
+- The link has a name for a screen reader: the `label` prop, else the `alt`
+  or the `caption` of the image, else `lightbox.label` in `app/app.config.ts`
+  (a text in the language of the site, "Agrandir la photo" in the demo).
 - PhotoSwipe is loaded at the first click, not with the page.
 
 ### YouTube
