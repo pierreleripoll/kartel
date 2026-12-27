@@ -38,6 +38,9 @@ export default defineNuxtConfig({
     renderer: { anchorLinks: false },
   },
 
+  // No-break space before ; : ! ? in the French text only (modules/french-spaces.ts).
+  frenchSpaces: { dirs: ['fr'] },
+
   sourcemap: false,
 
   devServer: {

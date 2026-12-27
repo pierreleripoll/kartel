@@ -18,6 +18,7 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `app/providers/static-ipx.ts` | Writes the image URLs. |
 | `modules/image-meta.ts` | Makes the image manifest at each build. |
 | `modules/ipx-cache.ts` | Keeps the derived images in `.ipx-cache/`. |
+| `modules/french-spaces.ts` | No-break space before `; : ! ?` in the content. |
 | `server/routes/_img/[...path].ts` | Answers an image URL. |
 | `server/plugins/prerender-images.ts` | Tells the prerender to make the images of each page. |
 | `kit/image-url.ts` | The format of the image URL, and the path of an image in the cache. |
@@ -185,6 +186,24 @@ const coming = computed(() => dates.filter(date => date.slice(0, 10) >= today.va
 The day is the day of the build. For a site with an agenda, turn on the
 `schedule` block of `.github/workflows/deploy.yml`: the site is built
 again each night.
+
+## French spaces
+
+`modules/french-spaces.ts` puts a no-break space (U+00A0) before `; : ! ? »`
+and after `«`, so the sign never starts a new line. The editors type a
+normal space. It works at build time on every text of the content: the
+frontmatter and the Markdown body. Code in the body does not change.
+
+It is on for all the content. In `nuxt.config.ts`:
+
+```ts
+frenchSpaces: { enabled: false },  // a site that is not in French
+frenchSpaces: { dirs: ['fr'] },    // only content/fr, for a site with two languages
+```
+
+`frenchSpaces: false` does not work: Nuxt ignores it for a module of
+`modules/`. Nuxt Content keeps the parsed files in `.data/`. After a change
+of the option, remove `.data/`.
 
 ## Content checks
 
