@@ -14,6 +14,7 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `app/components/content/ProseImg.vue` | Images of the Markdown body. |
 | `app/components/content/YoutubeLite.vue` | YouTube video loaded at the click. |
 | `app/composables/useImageMeta.ts` | Size and thumbhash of an image, from the manifest. |
+| `app/composables/useToday.ts` | The day in Switzerland, fixed at build time. |
 | `app/providers/static-ipx.ts` | Writes the image URLs. |
 | `modules/image-meta.ts` | Makes the image manifest at each build. |
 | `modules/ipx-cache.ts` | Keeps the derived images in `.ipx-cache/`. |
@@ -165,6 +166,25 @@ The CMS config resizes photos at upload (2400 px, WebP) and cleans the file
 names. For images added by hand, run `pnpm resize-images` (default:
 `public/uploads`, 2400 px). Other folder or size:
 `pnpm resize-images public/logos 1200`.
+
+## Dates
+
+`useToday()` gives the day in Switzerland, as `"2026-11-23"`. The value is
+fixed at build time and sent with the page (`useState`), so the server HTML
+and the browser agree on what is past. With `new Date()` in a page, a date
+can be past in the browser and coming in the HTML: Vue then warns about a
+hydration mismatch.
+
+```ts
+const today = useToday()
+const coming = computed(() => dates.filter(date => date.slice(0, 10) >= today.value))
+```
+
+`todayInSwitzerland(now)` gives the same text for any `Date`.
+
+The day is the day of the build. For a site with an agenda, turn on the
+`schedule` block of `.github/workflows/deploy.yml`: the site is built
+again each night.
 
 ## Content checks
 
