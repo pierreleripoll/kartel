@@ -387,6 +387,6 @@ one, it does not replace it. Use the `densities` prop.
 ## Not in the kit yet
 
 - Login without a GitHub account, on by default. The steps with Sveltia CMS
-  Additions are in [new-site.md](new-site.md), not tested yet.
+  Additions are in [new-site.md](new-site.md), tested on one site.
 - Markdown in frontmatter fields rendered on the server (from mariaclaracastioni).
 - Sitemap with image entries.
