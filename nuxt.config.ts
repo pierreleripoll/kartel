@@ -29,6 +29,9 @@ export default defineNuxtConfig({
   site: {
     url: 'https://kartel.ch',
     name: 'Kartel',
+    // The share picture of a page with no photo (usePageSeo). It is not in
+    // uploads/, so nobody can delete it in the CMS.
+    shareImage: { src: '/share.png', alt: 'Kartel' },
   },
 
   content: {
@@ -38,10 +41,12 @@ export default defineNuxtConfig({
     renderer: { anchorLinks: false },
   },
 
+  // No-break space before ; : ! ? in the French text only (modules/french-spaces.ts).
+  frenchSpaces: { dirs: ['fr'] },
+
   sourcemap: false,
 
   devServer: {
-    host: '0.0.0.0',
     port: Number(process.env.FRONTEND_PORT) || 3000,
   },
 
@@ -54,12 +59,24 @@ export default defineNuxtConfig({
       failOnError: true,
       // The German news list is not in the menu when it is empty, so the
       // crawler does not find it.
-      routes: ['/', '/fr', '/de', '/fr/actualites', '/de/aktuelles'],
-      ignore: ['/admin', '/cdn-cgi/image'],
+      routes: ['/fr', '/de', '/fr/actualites', '/de/aktuelles'],
+      // "/" is only a redirect (public/_redirects). Nuxt adds it to the routes
+      // by itself, so it must be ignored here, and in the sitemap below.
+      ignore: ['/admin', '/cdn-cgi/image', /^\/$/],
     },
   },
 
   typescript: { strict: true },
+
+  hooks: {
+    // The code of the live preview is only for the CMS. A visitor must not
+    // download it, not even as a prefetch.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.src?.endsWith('cms-preview/runtime.ts')) chunk.prefetch = false
+      }
+    },
+  },
 
   image: {
     // "staticIpx" (default): IPX, sharp makes the images at build time, they
@@ -78,6 +95,8 @@ export default defineNuxtConfig({
     // does not replace it. Set it per image, with the prop of <ThumbhashImage>.
     screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280 },
   },
+
+  sitemap: { exclude: ['/'] },
 
   robots: {
     disallow: ['/admin'],

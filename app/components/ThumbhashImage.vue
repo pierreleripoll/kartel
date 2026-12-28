@@ -12,7 +12,7 @@
     :style="{ aspectRatio: boxAspectRatio }"
   >
     <img
-      v-if="thumbPng && !raw"
+      v-if="thumbPng && placeholder && !raw"
       class="thumbhash-image__placeholder"
       :src="spacerSvg"
       :style="{ backgroundImage: `url(${thumbPng})` }"
@@ -83,6 +83,11 @@ const props = withDefaults(defineProps<{
   sizes?: string
   /** "x1 x2" also makes the images for high density screens. "x1" halves the build work. */
   densities?: string
+  /**
+   * false for a logo or a picture with a transparent background: the blurred
+   * placeholder stays behind the image and would show around it.
+   */
+  placeholder?: boolean
 }>(), {
   image: undefined,
   src: undefined,
@@ -92,6 +97,7 @@ const props = withDefaults(defineProps<{
   priority: false,
   sizes: 'sm:100vw md:600px',
   densities: 'x1 x2',
+  placeholder: true,
 })
 
 const rawSrc = computed(() => props.src ?? props.image?.src ?? '')

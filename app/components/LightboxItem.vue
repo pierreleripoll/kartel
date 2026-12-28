@@ -75,7 +75,13 @@ const captionText = computed(() =>
   props.caption ?? [props.image?.caption, props.image?.credit].filter(Boolean).join(' · '),
 )
 
-const label = computed(() => props.label ?? props.image?.alt ?? props.image?.caption ?? '')
+// A link needs a name for a screen reader, also when the photo has no alt.
+// `||` and not `??`: an empty alt must not win. The last text is in
+// app/app.config.ts, in the language of the site.
+const appConfig = useAppConfig()
+const label = computed(() =>
+  props.label || props.image?.alt || props.image?.caption || appConfig.lightbox.label,
+)
 </script>
 
 <style scoped>

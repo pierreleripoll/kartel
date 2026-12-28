@@ -10,6 +10,8 @@ export const defaultLang: Lang = 'fr'
  * The pages of the menu, in order, with their URL in each language.
  * The content files have the French name in the two languages:
  * /de/nachhaltigkeit is content/de/durabilite.md.
+ * public/admin/site.js (live preview) and public/_redirects have a copy of the
+ * German words: change them too.
  */
 export const menu = [
   { key: 'home', fr: '/fr', de: '/de' },
@@ -28,6 +30,8 @@ export const labels = {
     tandem: 'Tandem',
     durabilite: 'Durabilité',
     news: 'Actualités',
+    // For Google and the social networks.
+    newsDescription: 'Les actualités de Kartel, le collectif des associations professionnelles de la culture en Valais.',
     newsEmpty: 'Pas encore d’actualité.',
     back: 'Toutes les actualités',
     notFound: 'Page introuvable',
@@ -42,6 +46,7 @@ export const labels = {
     tandem: 'Tandem',
     durabilite: 'Nachhaltigkeit',
     news: 'Aktuelles',
+    newsDescription: 'Aktuelles von Kartel, dem Zusammenschluss der Berufsverbände der Kultur im Kanton Wallis.',
     newsEmpty: 'Noch keine Beiträge.',
     back: 'Alle Beiträge',
     notFound: 'Seite nicht gefunden',

@@ -9,3 +9,8 @@
 /tandem/ /fr/tandem 301
 /durabilite /fr/durabilite 301
 /durabilite/ /fr/durabilite 301
+
+# The links of the CMS (preview_path) use the name of the file, which is the
+# French word in the two languages. These send them to the German URLs.
+/de/actualites/* /de/aktuelles/:splat 301
+/de/durabilite /de/nachhaltigkeit 301

@@ -50,11 +50,13 @@
     <!-- Sveltia CMS. The version is pinned here, for all the sites: change it
          in site-kit, test on the template, and the sites get it at the next sync.
          The config of the site is public/admin/config.yml. -->
-    <script src="https://unpkg.com/@sveltia/cms@0.262.4/dist/sveltia-cms.js"></script>
-    <!-- Code of the site for the CMS (custom fields, preview). Empty in the
-         template, a site writes its own in public/admin/site.js.
-         A plain script tag on purpose: field types must be registered before
+    <script src="https://unpkg.com/@sveltia/cms@5.25.0/dist/sveltia-cms.js"></script>
+    <!-- Code of the kit for the CMS (editor buttons). Same in every site.
+         Then the code of the site (custom fields, preview), empty in the
+         template: a site writes its own in public/admin/site.js.
+         Plain script tags on purpose: field types must be registered before
          the CMS reads the config. -->
+    <script src="/admin/kit.js"></script>
     <script src="/admin/site.js"></script>
 
     <button id="kit-aide-btn" type="button" title="Aide : comment modifier le site" aria-label="Ouvrir l'aide">i</button>

@@ -55,8 +55,11 @@ const { data: news } = await useAsyncData(`news-${props.lang}`, () =>
     .all(),
 )
 
-useSeoMeta({
+usePageSeo({
   title: `${labels[props.lang].news} · Kartel`,
+  description: labels[props.lang].newsDescription,
+})
+useSeoMeta({
   // An empty list has nothing for Google.
   robots: news.value?.length ? undefined : 'noindex',
 })

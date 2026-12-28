@@ -1,51 +1,18 @@
-// What Kartel adds to the CMS.
+// What Kartel adds to the CMS. The "Vidéo YouTube" button is in kit.js.
 
-// The "Vidéo YouTube" button of the text editor. It writes the block that
-// app/components/content/YoutubeLite.vue draws:
-//
-//   ::youtube-lite{id="TPsCd9tatRg" title="Tandem Presentation"}
-//   ::
-//
-// Benjamin can paste the full address of the video, only the id is kept.
-function youtubeId(value) {
-  const text = String(value ?? '').trim()
-  const match = text.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{6,})/)
-  return match ? match[1] : text
-}
+// The German URLs that are not the name of the file. Same words as `menu` in
+// app/utils/i18n.ts: change the two together.
+const GERMAN_URLS = { durabilite: 'nachhaltigkeit', actualites: 'aktuelles' }
 
-// A quote would close the attribute and break the page.
-function attr(value) {
-  return String(value ?? '').replaceAll('"', '').trim()
-}
-
-CMS.registerEditorComponent({
-  id: 'youtube',
-  label: 'Vidéo YouTube',
-  icon: 'smart_display',
-  fields: [
-    {
-      name: 'id',
-      label: 'Adresse de la vidéo',
-      widget: 'string',
-      hint: 'Collez l\'adresse YouTube, par exemple https://www.youtube.com/watch?v=TPsCd9tatRg',
-    },
-    {
-      name: 'title',
-      label: 'Titre',
-      widget: 'string',
-      required: false,
-      hint: 'Lu par les lecteurs d\'écran. Il n\'est pas affiché.',
-    },
-  ],
-  pattern: /^::youtube-lite\{id="(?<id>[^"]*)"(?: title="(?<title>[^"]*)")?\}\n::$/m,
-  fromBlock: match => ({
-    id: match.groups.id,
-    title: match.groups.title ?? '',
-  }),
-  toBlock: ({ id, title }) => {
-    const cleanTitle = attr(title)
-    return `::youtube-lite{id="${attr(youtubeId(id))}"${cleanTitle ? ` title="${cleanTitle}"` : ''}}\n::`
-  },
-  toPreview: ({ id }) =>
-    `<img src="https://i.ytimg.com/vi/${attr(youtubeId(id))}/hqdefault.jpg" alt="" style="max-width: 100%">`,
+// "content/fr/durabilite.md" in the German pane gives the file
+// "content/de/durabilite.md" and the page "/de/nachhaltigkeit".
+kitPreviewLocate((file, locale) => {
+  const [, folder, name] = file.match(/^content\/([^/]+)\/(.+)\.md$/)
+  const lang = ['fr', 'de'].find(item => item === locale) ?? (folder === 'de' ? 'de' : 'fr')
+  const words = name === 'index' ? [] : name.split('/')
+  if (lang === 'de' && words.length) words[0] = GERMAN_URLS[words[0]] ?? words[0]
+  return { file: `content/${lang}/${name}.md`, page: `/${[lang, ...words].join('/')}` }
 })
+
+// Live preview: the news, and each page (the names in config.yml).
+kitPreview('news', 'index', 'tandem', 'durabilite')

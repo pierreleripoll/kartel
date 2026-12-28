@@ -3,12 +3,20 @@
     v-if="article"
     class="news-article"
   >
-    <p class="news-date">
+    <p
+      class="news-date"
+      data-key-path="date"
+    >
       <time :datetime="article.date">{{ formatDate(article.date, lang) }}</time>
     </p>
-    <h1>{{ article.title }}</h1>
+    <h1 data-key-path="title">
+      {{ article.title }}
+    </h1>
 
-    <figure v-if="article.image">
+    <figure
+      v-if="article.image"
+      data-key-path="image"
+    >
       <ThumbhashImage
         :image="article.image"
         sizes="sm:100vw md:740px"
@@ -26,6 +34,7 @@
     <ContentRenderer
       :value="article"
       class="prose"
+      data-key-path="body"
     />
 
     <p class="back">
@@ -37,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   lang: Lang
 }>()
 
@@ -50,14 +59,28 @@ const { data: article } = await useAsyncData(`news-${path}`, async () =>
 )
 if (!article.value) throw createError({ statusCode: 404, message: 'Page not found', fatal: true })
 
-const siteUrl = useSiteConfig().url
-
-useSeoMeta({
+const seo = usePageSeo({
   title: `${article.value.title} · Kartel`,
   description: article.value.description,
-  ogType: 'article',
-  ogImage: article.value.image ? siteUrl + article.value.image.src : undefined,
+  image: article.value.image,
 })
+useSeoMeta({ ogType: 'article' })
+
+// For Google: the news item.
+const site = useSiteConfig()
+useJsonLd(() => article.value
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      'headline': article.value.title,
+      'description': article.value.description,
+      'datePublished': article.value.date,
+      'inLanguage': props.lang,
+      'url': seo.url,
+      'image': seo.image,
+      'publisher': { '@type': 'Organization', 'name': site.name, 'url': site.url },
+    }]
+  : [])
 </script>
 
 <style scoped>
