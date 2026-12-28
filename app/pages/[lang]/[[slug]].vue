@@ -4,7 +4,10 @@
     <h1 class="visually-hidden">
       {{ page.title }}
     </h1>
-    <PageBody :body="page.body" />
+    <PageBody
+      :body="page.body"
+      data-key-path="body"
+    />
   </div>
 </template>
 

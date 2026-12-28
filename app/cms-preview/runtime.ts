@@ -60,6 +60,14 @@ export function startPreview(nuxtApp: NuxtApp) {
     }
   })
 
+  // A click on an element with data-key-path="title" selects the field
+  // "title" in the form. The admin does the rest.
+  document.addEventListener('click', (event) => {
+    const element = (event.target as Element | null)?.closest?.('[data-key-path]')
+    const keyPath = element?.getAttribute('data-key-path')
+    if (keyPath) window.top?.postMessage({ type: 'kit-preview-focus', keyPath }, location.origin)
+  })
+
   // The admin waits for this before it sends the form.
   window.top?.postMessage({ type: 'kit-preview-ready' }, location.origin)
 }

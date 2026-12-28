@@ -108,6 +108,7 @@ const KitPreview = createClass({
     // The page says when it is ready to receive the form.
     this.onMessage = (event) => {
       if (event.origin !== PREVIEW_ORIGIN || !this.iframe || event.source !== this.iframe.contentWindow) return
+      if (event.data?.type === 'kit-preview-focus') return this.focusField(event.data.keyPath)
       if (event.data?.type !== 'kit-preview-ready') return
       this.ready = true
       this.last = ''
@@ -127,6 +128,19 @@ const KitPreview = createClass({
     this.unmounted = true
     clearTimeout(this.timer)
     window.removeEventListener('message', this.onMessage)
+  },
+
+  // A click on an element with data-key-path in the page. Sveltia selects the
+  // field when such an element of its own pane is clicked, so we click a
+  // hidden copy there.
+  focusField(keyPath) {
+    if (typeof keyPath !== 'string' || !this.iframe) return
+    const element = this.iframe.ownerDocument.createElement('span')
+    element.hidden = true
+    element.setAttribute('data-key-path', keyPath)
+    this.iframe.ownerDocument.body.append(element)
+    element.click()
+    element.remove()
   },
 
   async findHost() {

@@ -3,12 +3,20 @@
     v-if="article"
     class="news-article"
   >
-    <p class="news-date">
+    <p
+      class="news-date"
+      data-key-path="date"
+    >
       <time :datetime="article.date">{{ formatDate(article.date, lang) }}</time>
     </p>
-    <h1>{{ article.title }}</h1>
+    <h1 data-key-path="title">
+      {{ article.title }}
+    </h1>
 
-    <figure v-if="article.image">
+    <figure
+      v-if="article.image"
+      data-key-path="image"
+    >
       <ThumbhashImage
         :image="article.image"
         sizes="sm:100vw md:740px"
@@ -26,6 +34,7 @@
     <ContentRenderer
       :value="article"
       class="prose"
+      data-key-path="body"
     />
 
     <p class="back">
