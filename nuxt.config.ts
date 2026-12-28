@@ -69,6 +69,16 @@ export default defineNuxtConfig({
 
   typescript: { strict: true },
 
+  hooks: {
+    // The code of the live preview is only for the CMS. A visitor must not
+    // download it, not even as a prefetch.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.src?.endsWith('cms-preview/runtime.ts')) chunk.prefetch = false
+      }
+    },
+  },
+
   image: {
     // "staticIpx" (default): IPX, sharp makes the images at build time, they
     // are static files. The URLs are made for Cloudflare, see kit/image-url.ts.
