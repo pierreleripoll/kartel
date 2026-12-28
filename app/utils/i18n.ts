@@ -10,6 +10,8 @@ export const defaultLang: Lang = 'fr'
  * The pages of the menu, in order, with their URL in each language.
  * The content files have the French name in the two languages:
  * /de/nachhaltigkeit is content/de/durabilite.md.
+ * public/admin/site.js (live preview) and public/_redirects have a copy of the
+ * German words: change them too.
  */
 export const menu = [
   { key: 'home', fr: '/fr', de: '/de' },
