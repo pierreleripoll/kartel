@@ -47,7 +47,6 @@ export default defineNuxtConfig({
   sourcemap: false,
 
   devServer: {
-    host: '0.0.0.0',
     port: Number(process.env.FRONTEND_PORT) || 3000,
   },
 

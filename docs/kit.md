@@ -374,6 +374,9 @@ In `nuxt.config.ts`: prerender with `crawlLinks` and `failOnError: true`, no
 sourcemaps, strict TypeScript, WebP at quality 80, `robots.txt` without
 `/admin`, a sitemap, `node:sqlite` for Nuxt Content.
 
+The dev server listens on this machine only. To open the site on a phone, run
+`pnpm dev --host`: it is then open to all the network.
+
 In `public/_headers` (read by Cloudflare, not by Nuxt):
 
 - The files of `/_nuxt/` have a hash in their name: the browser keeps them one

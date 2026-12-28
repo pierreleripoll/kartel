@@ -11,7 +11,7 @@ The content is in Markdown in `content/`. Benjamin edits it in Sveltia CMS at
 
 ```bash
 pnpm install
-pnpm dev          # on port 3000
+pnpm dev          # on port 3000, add --host to open it on a phone
 pnpm generate     # build in .output/public, then check the pages
 pnpm preview      # serve the build with wrangler, like in production
 pnpm lint
