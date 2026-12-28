@@ -84,8 +84,12 @@ faîtières. The news and the pages use the i18n of Sveltia: one entry shows the
 French text and the German text side by side, and saves one file per language
 (`content/{{locale}}/...`). The faîtières are one list for the two languages,
 in `content/faitieres.yml`.
-`public/admin/site.js` adds the "Vidéo YouTube" button of the
-text editor. `public/admin/aide.html` is the help page for Benjamin, in French.
+`public/admin/kit.js` (kit file) has the "Vidéo YouTube" button of the text
+editor and the live preview. `public/admin/site.js` says which pages have a
+preview, and where the page of a file is (`kitPreviewLocate`, a change of
+Kartel in `kit.js`: keep it at the next sync). The German words of the URLs are
+written there, in `public/_redirects` and in `menu` (`app/utils/i18n.ts`):
+change them together. `public/admin/aide.html` is the help page for Benjamin, in French.
 Update it when the CMS changes.
 
 ### Design

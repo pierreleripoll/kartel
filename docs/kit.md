@@ -29,13 +29,14 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `scripts/check-build.mjs` | Checks the pages after the build. |
 | `scripts/check-seo.mjs` | Checks the head of each page after the build. |
 | `scripts/resize-images.mjs` | Makes big images smaller. |
-| `public/admin/index.html`, `aide.html`, `site.js` | The admin page. |
+| `public/admin/index.html`, `aide.html`, `kit.js` | The admin page, the YouTube button and the live preview of the CMS. |
+| `app/plugins/cms-preview.client.ts`, `app/cms-preview/runtime.ts` | The live preview, page side. |
 | `public/_headers` | HTTP headers of Cloudflare: cache, no index on `workers.dev`. |
 | `.github/workflows/deploy.yml` | Build and deploy. |
 
 The other files are the site: `app/app.vue`, `app/app.config.ts`, `app/pages/`, `app/assets/css/`,
 `content/`, `content.config.ts`, `content.schemas.ts`,
-`modules/validate-content.ts`, `public/admin/config.yml`, `public/uploads/`,
+`modules/validate-content.ts`, `public/admin/config.yml`, `public/admin/site.js`, `public/uploads/`,
 `wrangler.jsonc`.
 
 `site-kit.json` has the site-kit commit of the last sync. See
@@ -131,6 +132,9 @@ the zoom and the swipe on a phone.
 Works in a Markdown body and in a Vue file (`<YoutubeLite id="..." />`). The
 page only loads the poster image. The player comes at the click, from
 `youtube-nocookie.com`.
+
+In the CMS, the editor adds a video with « Insérer », then « Vidéo YouTube »
+(in `public/admin/kit.js`). It takes the address of the video.
 
 ### Derived images
 
@@ -311,7 +315,8 @@ set, as in the build.
 | file | what | a site changes it? |
 |---|---|---|
 | `public/admin/index.html` | Loads Sveltia CMS at a pinned version, and the help button. | Rarely. The Sveltia version comes with the sync. |
-| `public/admin/site.js` | Empty. For custom fields and previews. | When needed. |
+| `public/admin/kit.js` | The YouTube button and `kitPreview`. Loaded before `site.js`. | Never. It comes with the sync. |
+| `public/admin/site.js` | Calls `kitPreview`. Also for custom fields. | Always: the names of the previews. |
 | `public/admin/aide.html` | Base help page for the editors, in French. | When the site has its own things to explain. |
 | `public/admin/config.yml` | The collections and fields of the CMS. | Always. |
 
@@ -320,6 +325,48 @@ To change the Sveltia version: `public/admin/index.html`, one line.
 Each collection and each file of `config.yml` has a `preview_path`: the
 address of its page on the site. The CMS then shows a link to the page, and
 the link editor of the text proposes the pages of the site.
+
+### Live preview
+
+The preview pane of the CMS shows the real page of the site, and it changes
+while the editor types. Sveltia has no such preview yet (issue
+sveltia/sveltia-cms#169), so the kit does it:
+
+1. `kitPreview` in `public/admin/kit.js` puts the page in an iframe, with
+   `?preview` in the URL. It sends the form to the page with `postMessage`.
+2. In the page, `app/plugins/cms-preview.client.ts` loads
+   `app/cms-preview/runtime.ts`, only in this iframe. A visitor loads the
+   plugin (a few lines) and nothing more.
+3. The runtime finds, in the data of the page (`useAsyncData`), the item of
+   the same file. It puts the form in its place. The Markdown body is read
+   with `@nuxtjs/mdc`, as in the build. The page draws itself again.
+
+In `public/admin/site.js`, give the names of the previews:
+
+```js
+kitPreview('projets', 'index')
+```
+
+A name is the name of a folder collection, or the name of a file in a files
+collection (`config.yml`). A page that is not in the list keeps the default
+preview of Sveltia.
+
+- A new entry shows on the page of the first entry of the collection. If the
+  collection is empty, the pane says that the preview comes after the first
+  save.
+- A new image shows from the memory of the browser. An image of the build
+  keeps its normal URL.
+- A click on an element with `data-key-path="title"` in the page selects the
+  field `title` in the form. For a list: `data-key-path="images.0"`.
+
+The limits:
+
+- A page that sorts or filters the data after the query shows the build for
+  that part. Example: a new `order` does not sort the home list again.
+- The transforms of `content.schemas.ts` do not run on the preview data.
+- An image replaced under the same name shows the old file until the build.
+- `@nuxtjs/mdc` must be a direct dependency of the site. After you add it,
+  restart `pnpm dev`: the dev server needs it to prepare the Markdown parser.
 
 ## Config defaults
 
@@ -341,6 +388,5 @@ one, it does not replace it. Use the `densities` prop.
 
 - Login without a GitHub account, on by default. The steps with Sveltia CMS
   Additions are in [new-site.md](new-site.md), not tested yet.
-- Live preview of the real site in the CMS (from faiscommecheztoi).
 - Markdown in frontmatter fields rendered on the server (from mariaclaracastioni).
 - Sitemap with image entries.
