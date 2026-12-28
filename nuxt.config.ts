@@ -60,8 +60,10 @@ export default defineNuxtConfig({
       failOnError: true,
       // The German news list is not in the menu when it is empty, so the
       // crawler does not find it.
-      routes: ['/', '/fr', '/de', '/fr/actualites', '/de/aktuelles'],
-      ignore: ['/admin', '/cdn-cgi/image'],
+      routes: ['/fr', '/de', '/fr/actualites', '/de/aktuelles'],
+      // "/" is only a redirect (public/_redirects). Nuxt adds it to the routes
+      // by itself, so it must be ignored here, and in the sitemap below.
+      ignore: ['/admin', '/cdn-cgi/image', /^\/$/],
     },
   },
 
@@ -84,6 +86,8 @@ export default defineNuxtConfig({
     // does not replace it. Set it per image, with the prop of <ThumbhashImage>.
     screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280 },
   },
+
+  sitemap: { exclude: ['/'] },
 
   robots: {
     disallow: ['/admin'],
