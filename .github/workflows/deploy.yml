@@ -25,17 +25,17 @@ jobs:
     env:
       DEPLOY: ${{ github.event_name != 'pull_request' && github.repository != 'pierreleripoll/site-kit' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
       # node_modules as the install left it. A content change does not touch
       # the lockfile, so it finds this cache and skips the install.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: modules
         with:
           path: node_modules
@@ -47,14 +47,14 @@ jobs:
       # Saved here and not at the end of the job: the build writes its own
       # files in node_modules/.cache.
       - if: steps.modules.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: node_modules
           key: ${{ steps.modules.outputs.cache-primary-key }}
 
       # Images made by IPX and image sizes. Without this, each deploy encodes
       # all the images again.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             .ipx-cache
