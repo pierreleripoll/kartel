@@ -14,6 +14,8 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `app/components/content/ProseImg.vue` | Images of the Markdown body. |
 | `app/components/content/YoutubeLite.vue` | YouTube video loaded at the click. |
 | `app/composables/useImageMeta.ts` | Size and thumbhash of an image, from the manifest. |
+| `app/composables/usePageSeo.ts` | Title, description, canonical URL and share picture of a page. |
+| `app/composables/useJsonLd.ts` | schema.org data (JSON-LD) in the head. |
 | `app/composables/useToday.ts` | The day in Switzerland, fixed at build time. |
 | `app/providers/static-ipx.ts` | Writes the image URLs. |
 | `modules/image-meta.ts` | Makes the image manifest at each build. |
@@ -25,6 +27,7 @@ Nuxt loads it with no line in the config. A site can change every file.
 | `kit/schemas.ts` | `imageSchema`, for the content schemas. |
 | `kit/validate-content.ts` | `defineValidateContent`, the build fails on bad content. |
 | `scripts/check-build.mjs` | Checks the pages after the build. |
+| `scripts/check-seo.mjs` | Checks the head of each page after the build. |
 | `scripts/resize-images.mjs` | Makes big images smaller. |
 | `public/admin/index.html`, `aide.html`, `site.js` | The admin page. |
 | `public/_headers` | HTTP headers of Cloudflare: cache, no index on `workers.dev`. |
@@ -224,12 +227,84 @@ and returns the problem as text.
 `imageSchema` (`src`, `alt`, `caption`, `credit`) is in `kit/schemas.ts`.
 
 After the build, `scripts/check-build.mjs` checks that the pages exist, are not
-empty, and have a given text. The pages are in the `generate` script of
+empty, and have a given text. `scripts/check-seo.mjs` checks the head of each
+page (see [SEO](#seo)). The pages are in the `generate` script of
 `package.json`:
 
 ```json
 "generate": "nuxt generate && node scripts/check-build.mjs / /agenda \"/agenda:<li\""
 ```
+
+## SEO
+
+### `usePageSeo`
+
+```ts
+const seo = usePageSeo({ title, description, image })
+```
+
+Call it in each page. It sets the title, the description, the canonical URL,
+the `og:*` tags and `twitter:card`. `image` is an image entry of the content
+(`{ src, alt }`). It returns `{ url, image }`, the canonical URL and the URL
+of the share picture, for the JSON-LD.
+
+- The canonical URL comes from `site.url` in `nuxt.config.ts`. It has no `/`
+  at the end, but for the home page (`drop-trailing-slash` in
+  `wrangler.jsonc`).
+- The share picture is a JPEG made by the build, 1200x630 at most. A
+  landscape picture is cut to 1200x630. A portrait picture keeps its shape.
+  An SVG or an external URL is used as it is.
+- With no `image`, the share picture is `site.shareImage` in
+  `nuxt.config.ts`:
+
+  ```ts
+  site: {
+    url: 'https://example.com',
+    name: 'Site kit',
+    shareImage: { src: '/uploads/photo.jpg', alt: '...' },
+  },
+  ```
+
+- With no `description` in the frontmatter, Nuxt Content takes the first
+  paragraph of the body. So a page with text always has a description. Write
+  one in the CMS when the first paragraph is not good for Google.
+
+### `useJsonLd`
+
+```ts
+useJsonLd([{ '@context': 'https://schema.org', '@type': 'WebSite', name, url: seo.url }])
+useJsonLd(() => (event.value ? [eventSchema(event.value)] : []))
+```
+
+Takes a list of objects, or a function that returns it. Each object is one
+`<script type="application/ld+json">`. The objects are the job of the site
+(`app/utils/` for example). The kit only writes them.
+
+### The check after the build
+
+`scripts/check-seo.mjs` runs at the end of the `generate` script:
+
+```json
+"generate": "nuxt generate && node scripts/check-build.mjs / && node scripts/check-seo.mjs \"/:MusicGroup\" /amis"
+```
+
+Each argument is a page that must be in the sitemap. `<path>:<type>` also
+says that the page must have a JSON-LD object of this `@type`.
+
+The build fails, with the list of problems, when:
+
+- `sitemap.xml` has a URL that is not on `site.url`, or has `/admin`, or
+  misses a page of the arguments, or misses a built page (but `/admin` and a
+  page with `noindex`).
+- `robots.txt` has no `Disallow: /admin`, or no `Sitemap:` line with the
+  site URL.
+- A page of the sitemap has no title, no description, a wrong canonical URL,
+  no `og:image`, an `og:image` that is not a file of the build, not one `h1`,
+  an `img` with no `alt` (an empty `alt` is fine), or JSON-LD that does not
+  parse.
+
+The site URL is `site.url` in `nuxt.config.ts`, or `NUXT_SITE_URL` when it is
+set, as in the build.
 
 ## Admin
 

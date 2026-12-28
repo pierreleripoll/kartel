@@ -17,8 +17,9 @@ pnpm dev | generate | preview | lint | typecheck
 ```
 
 `pnpm generate` is the real test: it builds the site and checks the pages
-(`scripts/check-build.mjs`, the list of pages is in `package.json`). There is
-no other test.
+(`scripts/check-build.mjs` and `scripts/check-seo.mjs`, the list of pages is
+in `package.json`). Each page calls `usePageSeo`, or the SEO check fails. There
+is no other test.
 
 ## How the site works
 
